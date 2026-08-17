@@ -24,16 +24,23 @@ description: Use when 使用者要把 Markdown、.md 文件、Mermaid 或 flowch
    npm install -g @mermaid-js/mermaid-cli@11.16.0
    ```
 
-4. 執行轉換；路徑必須保留引號：
+4. 執行轉換；路徑必須保留引號。`convert.py` 位於本 SKILL.md 同層的 `scripts/` 目錄，以 `SKILL_DIR`（本 SKILL.md 所在目錄）執行：
 
    ```bash
-   python3 "${CLAUDE_SKILL_DIR}/scripts/convert.py" "$0"
+   python3 "${SKILL_DIR}/scripts/convert.py" "$0"
+   ```
+
+   `SKILL_DIR` 是本 SKILL.md 的絕對路徑。Claude Code 會自動提供 `${CLAUDE_SKILL_DIR}`；其他代理（pi、OpenAI Codex 等）代入載入技能時回報的路徑。若環境變數未設定，可先定位：
+
+   ```bash
+   SKILL_DIR="${CLAUDE_SKILL_DIR:-}"
+   [ -n "$SKILL_DIR" ] || SKILL_DIR="$(dirname "$(find "$HOME"/.claude/skills "$HOME"/.pi/agent/skills "$HOME"/.agents/skills "$HOME"/.codex/skills -maxdepth 2 -path '*/md2webmail/SKILL.md' 2>/dev/null | head -1)")"
    ```
 
    預設不必指定尺寸。使用者明確要求時，可加上：
 
    ```bash
-   python3 "${CLAUDE_SKILL_DIR}/scripts/convert.py" "<Markdown 路徑>" \
+   python3 "${SKILL_DIR}/scripts/convert.py" "<Markdown 路徑>" \
      --max-width 600 --max-height 720 --retina-scale 2
    ```
 

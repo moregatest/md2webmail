@@ -29,7 +29,7 @@ md2webmail 的處理方式是：
 ## 系統需求
 
 - macOS
-- Claude Code
+- 支援 Agent Skills 的程式設計代理（Claude Code、pi、OpenAI Codex 等）
 - Python 3
 - [Pandoc](https://pandoc.org/)
 - Node.js／npm 與 [Mermaid CLI](https://github.com/mermaid-js/mermaid-cli)
@@ -43,36 +43,54 @@ npm install -g @mermaid-js/mermaid-cli@11.16.0
 
 ## 安裝技能
 
+md2webmail 符合 [Agent Skills](https://agentskills.io/specification) 標準，可安裝到任何支援技能目錄的程式設計代理。以下依你使用的代理擇一安裝：
+
+### Claude Code
+
 ```bash
 git clone https://github.com/moregatest/md2webmail.git ~/.claude/skills/md2webmail
 ```
 
-如果已經安裝過：
+### pi（pi-coding-agent）
 
 ```bash
-git -C ~/.claude/skills/md2webmail pull --ff-only
+git clone https://github.com/moregatest/md2webmail.git ~/.pi/agent/skills/md2webmail
 ```
 
-重新啟動 Claude Code，或開啟新的工作階段，讓它載入技能。
+### OpenAI Codex
+
+```bash
+git clone https://github.com/moregatest/md2webmail.git ~/.codex/skills/md2webmail
+```
+
+如果已經安裝過，更新到最新版（路徑依你安裝的目標代理調整）：
+
+```bash
+git -C ~/.claude/skills/md2webmail pull --ff-only    # Claude Code
+git -C ~/.pi/agent/skills/md2webmail pull --ff-only  # pi
+git -C ~/.codex/skills/md2webmail pull --ff-only     # OpenAI Codex
+```
+
+重新啟動代理程式，或開啟新的工作階段，讓它載入技能。
 
 ## 使用方式
 
-在 Claude Code 中說：
+在 Claude Code、pi 或 OpenAI Codex 中說：
 
 ```text
 用 md2webmail 轉換 /絕對路徑/announcement.md
 ```
 
-如果目前版本把技能顯示成 slash command，也可以直接呼叫：
+如果代理把技能顯示成 slash command，也可以直接呼叫：
 
 ```text
 /md2webmail /絕對路徑/announcement.md
 ```
 
-也可以直接執行轉換器：
+也可以直接執行轉換器（`<技能目錄>` 請依你的安裝位置調整）：
 
 ```bash
-python3 ~/.claude/skills/md2webmail/scripts/convert.py \
+python3 <技能目錄>/scripts/convert.py \
   "/絕對路徑/announcement.md"
 ```
 
@@ -87,7 +105,7 @@ python3 ~/.claude/skills/md2webmail/scripts/convert.py \
 一般情況不需要額外參數。預設值兼顧信件寬度、長流程圖與 Retina 清晰度：
 
 ```bash
-python3 ~/.claude/skills/md2webmail/scripts/convert.py \
+python3 <技能目錄>/scripts/convert.py \
   "/絕對路徑/announcement.md" \
   --max-width 600 \
   --max-height 720 \
@@ -144,7 +162,7 @@ md2webmail/
     └── test_convert.py
 ```
 
-`SKILL.md` 是 Claude Code 技能說明；`convert.py` 負責轉換、inline CSS 與 Mermaid 渲染；`clipboard.swift` 把 HTML flavor 寫入 macOS 剪貼簿。
+`SKILL.md` 是代理程式技能說明（符合 Agent Skills 標準）；`convert.py` 負責轉換、inline CSS 與 Mermaid 渲染；`clipboard.swift` 把 HTML flavor 寫入 macOS 剪貼簿。
 
 ## 安全與隱私
 
